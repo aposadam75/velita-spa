@@ -10,11 +10,13 @@ import TejelodiaGuide from './components/TejelodiaGuide';
 
 const STORAGE_KEY = 'velitas_altar_v2';
 
+const BASE = import.meta.env.BASE_URL;
+
 const AMIGURUMI_CANDLES = [
-  '/amigurumi-candle.jpg',
-  '/amigurumi-candle-green.jpg',
-  '/amigurumi-candle-red.jpg',
-  '/amigurumi-candle-gold.jpg',
+  `${BASE}amigurumi-candle.jpg`,
+  `${BASE}amigurumi-candle-green.jpg`,
+  `${BASE}amigurumi-candle-red.jpg`,
+  `${BASE}amigurumi-candle-gold.jpg`,
 ];
 
 const INITIAL_CANDLES = [
@@ -26,7 +28,7 @@ const INITIAL_CANDLES = [
     recipientEmail: 'jacobo@tejelodia.com',
     intention:
       'Que esta velita ilumine siempre tu camino, llene tu corazón de alegría y te recuerde cuánto te ama tu mamá esta Navidad.',
-    recipientPhoto: '/jacobo-poster.jpg',
+    recipientPhoto: `${BASE}jacobo-poster.jpg`,
     createdAt: 'Hoy',
   },
   {
@@ -131,7 +133,7 @@ export default function App() {
           aria-label="Ir al inicio de Tejelodía"
         >
           <img
-            src="/banner-header.jpg"
+            src={`${BASE}banner-header.jpg`}
             alt="Tejelodía — Cabecera"
             className="header-banner-img"
           />
@@ -169,7 +171,7 @@ export default function App() {
             <section className="altar-section" aria-label="Altar de velitas encendidas">
               <div className="altar-header-harmonious">
                 <img
-                  src="/virgenaltar.jpg"
+                  src={`${BASE}virgenaltar.jpg`}
                   alt="Altar de intenciones"
                   className="altar-header-logo"
                   style={{ borderRadius: '18px' }}

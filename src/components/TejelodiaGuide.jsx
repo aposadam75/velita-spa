@@ -4,6 +4,9 @@ import MagneticAuroraButton from './MagneticAuroraButton';
 const DRIVE_URL =
   'https://drive.google.com/file/d/1z9aNIuYcE3RfPYorC6CL8XDp6XaZ4kJH/view?usp=sharing';
 
+const GUIDE_VIDEO_URL = `${import.meta.env.BASE_URL}tejelodia-video-web.mp4`;
+const GUIDE_POSTER_URL = `${import.meta.env.BASE_URL}tejelodia-poster.jpg`;
+
 export default function TejelodiaGuide({ onStartCandle }) {
   const videoRef = useRef(null);
   const [blobUrl, setBlobUrl] = useState('');
@@ -13,7 +16,7 @@ export default function TejelodiaGuide({ onStartCandle }) {
     let active = true;
     let objectUrl = '';
 
-    fetch('/tejelodia-video-web.mp4')
+    fetch(GUIDE_VIDEO_URL)
       .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('load failed'))))
       .then((blob) => {
         if (!active) return;
@@ -21,7 +24,7 @@ export default function TejelodiaGuide({ onStartCandle }) {
         setBlobUrl(objectUrl);
       })
       .catch(() => {
-        if (active) setBlobUrl('/tejelodia-video-web.mp4');
+        if (active) setBlobUrl(GUIDE_VIDEO_URL);
       });
 
     return () => {
@@ -47,7 +50,7 @@ export default function TejelodiaGuide({ onStartCandle }) {
           <video
             ref={videoRef}
             src={blobUrl || undefined}
-            poster="/tejelodia-poster.jpg"
+            poster={GUIDE_POSTER_URL}
             controls
             playsInline
             onPlay={() => setIsPlaying(true)}

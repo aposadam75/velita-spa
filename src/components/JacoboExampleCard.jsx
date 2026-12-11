@@ -4,6 +4,9 @@ import MagneticAuroraButton from './MagneticAuroraButton';
 const JACOBO_DRIVE_URL =
   'https://drive.google.com/file/d/1hdI-k6VH83L3lXEeWTOMMZANoD48bF7m/view?usp=sharing';
 
+const JACOBO_VIDEO_URL = `${import.meta.env.BASE_URL}jacobo-ejemplo.mp4`;
+const JACOBO_POSTER_URL = `${import.meta.env.BASE_URL}jacobo-poster.jpg`;
+
 export default function JacoboExampleCard() {
   const videoRef = useRef(null);
   const [blobUrl, setBlobUrl] = useState('');
@@ -13,7 +16,7 @@ export default function JacoboExampleCard() {
     let active = true;
     let objectUrl = '';
 
-    fetch('/jacobo-ejemplo.mp4')
+    fetch(JACOBO_VIDEO_URL)
       .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('load failed'))))
       .then((blob) => {
         if (!active) return;
@@ -21,7 +24,7 @@ export default function JacoboExampleCard() {
         setBlobUrl(objectUrl);
       })
       .catch(() => {
-        if (active) setBlobUrl('/jacobo-ejemplo.mp4');
+        if (active) setBlobUrl(JACOBO_VIDEO_URL);
       });
 
     return () => {
@@ -47,7 +50,7 @@ export default function JacoboExampleCard() {
           <video
             ref={videoRef}
             src={blobUrl || undefined}
-            poster="/jacobo-poster.jpg"
+            poster={JACOBO_POSTER_URL}
             controls
             playsInline
             onPlay={() => setIsPlaying(true)}
